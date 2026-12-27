@@ -27,6 +27,7 @@ header p{margin:0 0 16px;color:var(--soft);max-width:66ch}
 .dos #front2{clip-path:polygon(57.75% 0.00%,56.10% 6.00%,56.00% 27.33%,56.85% 29.47%,73.25% 31.87%,85.00% 32.40%,87.00% 100.00%,92.10% 100.00%,90.15% 32.93%,100.00% 33.73%,100.00% 0.00%)}
 #tags{position:absolute;inset:0;pointer-events:none}
 #tags span{position:absolute;transform:translate(-50%,-50%);background:#141413;color:#fff;font-size:13px;line-height:1.2;padding:4px 8px;white-space:nowrap}
+#ley{position:absolute;left:0;right:0;bottom:0;margin:0;padding:8px 12px;background:#141413;color:#fff;font-size:13px;display:flex;flex-wrap:wrap;gap:4px 14px;pointer-events:none}#ley b{font-weight:400}#ley b::before{content:'';display:inline-block;width:12px;height:12px;background:var(--c);margin-right:6px;vertical-align:-1px}
 #msg{position:absolute;inset:auto 0 0;padding:12px 16px;color:#fff;background:#141413;margin:0;font-size:15px}
 nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center}
 button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
@@ -43,7 +44,7 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 </style></head><body><main>
 <header><h1>Viga de 14,1 m sobre el patio</h1>
 <p>Lo nuevo está en amarillo. Las medidas del entorno se estimaron a partir de la foto; las de la viga y las columnas son las del cálculo.</p></header>
-<div id="stage" class="foto"><div class="ph"></div><div id="gl"></div><div class="ph" id="front"></div><div class="ph" id="front2"></div><div id="tags"></div><p id="msg">Cargando el modelo…</p></div>
+<div id="stage" class="foto"><div class="ph"></div><div id="gl"></div><div class="ph" id="front"></div><div class="ph" id="front2"></div><div id="tags"></div><p id="ley" hidden><b style="--c:#2fa36b">Menos de 60 %</b><b style="--c:#f2c230">60 a 85 %</b><b style="--c:#ef7d22">85 a 100 %</b><b style="--c:#c8202f">No resiste</b><b style="--c:#7a5ea8">Sin verificar</b></p><p id="msg">Cargando el modelo…</p></div>
 <nav id="nav" aria-label="Vistas"></nav>
 <nav aria-label="Tipo de viga"><button id="o-tubo">Tubo de 260 × 90</button><button id="o-armada">Viga armada de 120 × 40</button><button id="o-larga">Viga armada a 5,30 m</button><button id="o-doble">Dos tubos de 260 × 90 a 5,30 m</button></nav>
 <nav aria-label="Capas"><label><input type="checkbox" id="c-techo" checked>Techo</label><label><input type="checkbox" id="c-medidas" checked>Medidas</label></nav>
@@ -70,7 +71,8 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 <div><dt>Columna de concreto existente</dt><dd>26 × 26 cm</dd></div></dl></section>
 <section><h2>Antes de construir</h2><ul>
 <li>Un ingeniero estructural debe revisar y firmar el cálculo.</li>
-<li data-o="larga doble" hidden>La viga trasera existente recibe más del doble de techo nuevo que con 2,30 m. Hay que verificarla.</li>
+<li data-o="larga doble" hidden>La viga trasera existente recibe más del doble de techo nuevo que con 2,30 m. Debe ser al menos como un tubo ECO de 140 × 60 × 3 mm.</li>
+<li>La columna de concreto se calculó con 6 varillas de 1/2" y concreto de 210 kgf/cm². Hay que confirmarlo.</li>
 <li>La fundación de la columna izquierda depende del suelo y no está calculada.</li>
 <li>La altura exacta del techo existente debe medirse en sitio para fijar la pendiente.</li></ul></section>
 <section><h2>Planos en PDF</h2><ul>
@@ -165,6 +167,23 @@ const yb=5.76-hh,ze=Z+.3,sl=(yb-(TOP+hh/2))/Z,yAt=z=>TOP+hh/2+(Z-z)*sl;
 for(let i=0;i<=n;i++){const x=.05+i*(W-.1)/n,L=Math.hypot(ze,yAt(0)-yAt(ze)),b=new T.Mesh(new T.BoxGeometry(.04,hh,L),yel);b.position.set(x,(yAt(0)+yAt(ze))/2,ze/2);b.rotation.x=Math.atan(sl);b.castShadow=b.receiveShadow=true;g.add(b)}
 for(const z of ps)box(g,0,W,yAt(z)+hh/2,yAt(z)+hh/2+.04,z-.04,z+.04,yel);
 sheet(g,0,W,0,yAt(0)+hh/2+.045,ze+.05,yAt(ze+.05)+hh/2+.045,zinc)}
+// vista de resistencia: uso de cada pieza (1 = limite), con la deformacion exagerada 5 veces
+const DC={"armada": {"c": [0.1, 0.4, 0.6, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.6, 0.4, 0.1], "b": [0.04, 0.12, 0.38, 0.51, 0.6, 0.65, 0.67, 0.65, 0.6, 0.51, 0.38, 0.12, 0.04], "w": [0.07, 0.11, 0.07, 0.09, 0.07, 0.08, 0.06, 0.07, 0.05, 0.06, 0.04, 0.04, 0.04, 0.04, 0.06, 0.05, 0.07, 0.06, 0.08, 0.07, 0.09, 0.07, 0.11, 0.07], "p": [0.09, 0.09]}, "larga": {"c": [0.1, 0.41, 0.62, 0.77, 0.87, 0.92, 0.92, 0.87, 0.77, 0.62, 0.41, 0.1], "b": [0.05, 0.24, 0.43, 0.57, 0.67, 0.73, 0.75, 0.73, 0.67, 0.57, 0.43, 0.24, 0.05], "w": [0.1, 0.23, 0.09, 0.1, 0.08, 0.09, 0.07, 0.07, 0.05, 0.05, 0.03, 0.03, 0.03, 0.03, 0.05, 0.05, 0.07, 0.07, 0.09, 0.08, 0.1, 0.09, 0.23, 0.1], "p": [0.13, 0.13]}};
+const RES={tubo:{b:.54,sag:.096,acero:.19,conc:.53,H:.26,w:.09,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},armada:{b:.89,sag:.026,acero:.17,conc:.49,H:.6,w:.12,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},larga:{b:.92,sag:.022,acero:.2,conc:.65,H:.8,w:.12,Z:5.3,n:12,hh:.12,raf:.83,rs:.025},doble:{b:.54,sag:.096,acero:.24,conc:.75,H:.26,w:.18,Z:5.3,n:12,hh:.12,raf:.83,rs:.025}};
+const TONO=['#2fa36b','#f2c230','#ef7d22','#c8202f'].map(c=>M(c,{roughness:.6})),GRIS=M('#7a5ea8');
+const tono=v=>TONO[v<.6?0:v<.85?1:v<=1?2:3],rg=new T.Group();scene.add(rg);
+function barra(a,b,h,w,m){const v=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.BoxGeometry(w,h,v.length()+.004),m);o.position.addVectors(a,b).multiplyScalar(.5);o.lookAt(b);o.castShadow=o.receiveShadow=true;rg.add(o)}
+function resistencia(k){rg.traverse(o=>o.geometry&&o.geometry.dispose());rg.clear();const q=RES[k],L=W-.03,Z=q.Z,P=(x,y,z)=>new T.Vector3(x,y,z),s=x=>-5*q.sag*Math.sin(Math.PI*x/L);
+ box(rg,0,.175,0,TOP-q.H,Z-.0875,Z+.0875,tono(q.acero));box(rg,W-.012,W+.25,0,TOP-q.H,Z-.135,Z+.135,tono(q.conc));
+ if(DC[k]){const a=L/12,yt=TOP-.02,yb=TOP-q.H+.02,t=i=>P(i*a,yt+s(i*a),Z),b=i=>{const x=i===0?0:i===13?L:(i-.5)*a;return P(x,yb+s(x),Z)};
+  DC[k].c.forEach((v,i)=>barra(t(i),t(i+1),.04,.12,tono(v)));DC[k].b.forEach((v,i)=>barra(b(i),b(i+1),.04,.12,tono(v)));
+  for(let i=0;i<12;i++){barra(t(i),b(i+1),.04,.12,tono(DC[k].w[2*i]));barra(b(i+1),t(i+1),.04,.12,tono(DC[k].w[2*i+1]))}
+  box(rg,0,.04,yb,yt,Z-.06,Z+.06,tono(DC[k].p[0]));box(rg,L-.04,L,yb,yt,Z-.06,Z+.06,tono(DC[k].p[1]))}
+ else for(let i=0;i<40;i++){const x=i*L/40,x2=(i+1)*L/40,u=(i+.5)/40;barra(P(x,TOP-.13+s(x),Z),P(x2,TOP-.13+s(x2),Z),.26,q.w,tono(q.b*4*u*(1-u)))}
+ const yr=5.76-q.hh/2;
+ for(let i=0;i<=q.n;i++){const x=.05+i*(W-.1)/q.n,yf=TOP+q.hh/2+s(x),y=u=>yr+(yf-yr)*u-5*q.rs*Math.sin(Math.PI*u);
+  for(let j=0;j<16;j++){const u=j/16,u2=(j+1)/16,m=(u+u2)/2;barra(P(x,y(u),u*Z),P(x,y(u2),u2*Z),q.hh,.05,tono(q.raf*4*m*(1-m)))}}
+ box(rg,0,W,5.6,5.8,-.06,.07,GRIS)}
 // luz
 scene.add(new T.HemisphereLight('#dfe8f5','#8a837c',1.05));
 const sun=new T.DirectionalLight('#fff4e0',1.35);sun.position.set(-6,16,14);sun.target.position.set(7,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});sun.shadow.bias=-.0006;scene.add(sun,sun.target);
@@ -178,7 +197,8 @@ const V=[
 ['modelo','Modelo 3D','Arrastra para girar. Usa la rueda o dos dedos para acercar.',[4.6,7,18.6],[6.9,2.7,1]],
 ['izq','Unión izquierda','La viga descansa y se suelda sobre la columna nueva de acero.',[1.35,5.0,3.6],[.2,5.36,Z]],
 ['emp','Empalme','La línea roja es el único empalme soldado, a 2,1 m del extremo izquierdo.',[2.7,4.7,4.2],[1.7,5.4,Z]],
-['der','Unión derecha','Plancha anclada a la columna de concreto. Los agujeros ovalados dejan dilatar la viga.',[13.35,5.05,3.05],[W-.06,5.28,Z]]];
+['der','Unión derecha','Plancha anclada a la columna de concreto. Los agujeros ovalados dejan dilatar la viga.',[13.35,5.05,3.05],[W-.06,5.28,Z]],
+['res','¿Resiste?','Deformación exagerada 5 veces, sin descontar la contraflecha.',[7,9.4,17.4],[7,3.7,2.4]]];
 const tags={foto:[['Viga de 14,10 m',[7,5.47,Z]],['Columna nueva',[.45,2.9,Z]]],
 modelo:[['14,10 m',[7,5.35,Z+.1]],['5,60 m',[.2,2.8,Z+.1]],['Columna de concreto 26 × 26 cm',[W,2.6,Z]]],
 izq:[['Viga 260 × 90 × 5,5',[.75,5.5,Z+.05]],['Columna 175 × 175 × 5,5',[.09,5.02,Z+.09]]],
@@ -195,18 +215,19 @@ const altH={izq:'El cordón inferior descansa y se suelda sobre la columna nueva
 const alt4={foto:alt3.foto,modelo:alt3.modelo,izq:[['Dos tubos de 260 × 90',[.9,5.45,5.4]],['Columna 175 × 175 × 5,5',[.09,5.02,5.39]]],emp:[['Empalme del tubo delantero',[2.1,5.3,5.4]]],der:[['Dos tubos de 260 × 90',[13.72,5.47,5.4]],['6 anclajes de 1/2"',[W,5.0,5.4]],['Ángulo 100 × 100 × 10',[13.98,5.25,5.43]]]};
 const altV4={modelo:altV3.modelo,izq:[[1.35,5,6.6],[.2,5.36,5.3]],emp:[[2.7,4.7,7.2],[1.7,5.4,5.3]],der:[[13.3,4.95,6.2],[W-.08,5.25,5.3]]};
 const altH4={izq:'Los dos tubos descansan y se sueldan sobre la columna nueva de acero.',emp:'Cada tubo tiene un solo empalme, a 2,1 m de un extremo. El del tubo trasero queda en el extremo opuesto.'};
-const tg=()=>sel==='doble'?alt4[cur]:sel==='larga'?alt3[cur]:sel==='armada'&&alt[cur]||tags[cur];
+const pct=v=>Math.round(v*100)+' %',altR=()=>{const q=RES[sel],f=q.Z>3;return [['Viga: '+pct(q.b),[7,TOP-q.H/2-5*q.sag,q.Z+.1]],['Travesaños: '+pct(q.raf),[f?9.4:10.5,5.6,q.Z/2]],['Viga trasera: sin verificar',[3.4,5.8,0]],['Columna de acero: '+pct(q.acero),[.2,2.6,q.Z]],['Columna de concreto: '+pct(q.conc),[W,3.4,q.Z]]]};
+const tg=()=>cur==='res'?altR():sel==='doble'?alt4[cur]:sel==='larga'?alt3[cur]:sel==='armada'&&alt[cur]||tags[cur];
 let cur='foto';
 $('nav').innerHTML=V.map(v=>`<button id="v-${v[0]}">${v[1]}</button>`).join('');
 function show(k){cur=k;const v=V.find(a=>a[0]===k);V.forEach(a=>$('v-'+a[0]).setAttribute('aria-pressed',a[0]===k));$('hint').textContent=(sel==='doble'?altH4:sel==='tubo'?{}:altH)[k]||v[2];
- $('tags').innerHTML=tg().map(t=>`<span>${t[0]}</span>`).join('');const f=k==='foto';stage.classList.toggle('foto',f);env.visible=!f;ctl.enabled=!f;scene.background=f?null:new T.Color('#b9c3cc').convertSRGBToLinear();
- if(!f){const c=(sel==='doble'?altV4:sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
+ $('tags').innerHTML=tg().map(t=>`<span>${t[0]}</span>`).join('');const f=k==='foto';stage.classList.toggle('foto',f);env.visible=!f;const re=k==='res';rg.visible=re;neu.visible=!re;roof.visible=!re&&$('c-techo').checked;$('ley').hidden=!re;if(re)resistencia(sel);ctl.enabled=!f;scene.background=f?null:new T.Color('#b9c3cc').convertSRGBToLinear();
+ if(!f){const c=k==='res'&&RES[sel].Z>3?[[7,11,22],[7,3.4,2.8]]:(sel==='doble'?altV4:sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
  draw()}
 const q=new T.Vector3();
 function draw(){const c=cur==='foto'?fc():oc,w=stage.clientWidth,h=stage.clientHeight;ren.render(scene,c);
  const on=$('c-medidas').checked;[...$('tags').children].forEach((e,i)=>{q.set(...tg()[i][1]).project(c);const s=on&&q.z<1&&Math.abs(q.x)<1&&Math.abs(q.y)<1;e.style.visibility=s?'visible':'hidden';const m=e.offsetWidth/2+4;e.style.left=Math.max(m,Math.min(w-m,(q.x+1)/2*w))+'px';e.style.top=(1-q.y)/2*h+'px'})}
 V.forEach(v=>$('v-'+v[0]).onclick=()=>show(v[0]));
-$('c-techo').onchange=e=>{roof.visible=e.target.checked;draw()};$('c-medidas').onchange=draw;
+$('c-techo').onchange=e=>{roof.visible=e.target.checked&&cur!=='res';draw()};$('c-medidas').onchange=draw;
 ctl.addEventListener('change',draw);
 const ro=new ResizeObserver(()=>{ren.setSize(stage.clientWidth,stage.clientHeight,false);draw()});ro.observe(stage);
 function pick(k){sel=k;stage.classList.toggle('dos',lejos(k));roofs[2.3].visible=!lejos(k);roofs[5.3].visible=lejos(k);for(const o in op){op[o].visible=o===k;$('o-'+o).setAttribute('aria-pressed',o===k)}for(const e of document.querySelectorAll('[data-o]'))e.hidden=!e.dataset.o.split(' ').includes(k);show(cur)}
