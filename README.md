@@ -5,6 +5,7 @@ Es un predimensionado: un ingeniero estructural debe revisarlo y firmarlo antes 
 
 - `index.html`: página y modelo
 - `img/`: fotos de fondo
+- `img/galeria/`: imágenes y hojas de los PDF en WebP, para verlas en la página
 - `pdf/`: planos para compartir
 
 ## Verla con Docker
