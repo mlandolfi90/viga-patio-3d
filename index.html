@@ -33,7 +33,7 @@ nav{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px;align-items:center}
 button{font:inherit;font-size:16px;min-height:44px;padding:0 16px;border:1px solid var(--line);background:none;color:var(--ink);cursor:pointer}
 button[aria-pressed=true]{background:var(--y);border-color:var(--y);color:#141413;font-weight:700}
 button:focus-visible,input:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
-label{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding-right:8px}
+.n1{color:var(--soft);width:100%;margin-bottom:-4px}label{display:inline-flex;gap:8px;align-items:center;min-height:44px;padding-right:8px}
 input{width:20px;height:20px;accent-color:#141413}
 #hint{color:var(--soft);margin:0 0 28px;min-height:1.5em}
 .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px 48px}
@@ -44,7 +44,7 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 #galeria,#planos{margin-top:44px}.n{color:var(--soft);margin:0 0 14px}
 figure{margin:0}figcaption{font-size:15px;color:var(--soft);padding-top:6px}figure button{display:block;width:100%;padding:0;cursor:zoom-in}figure img{display:block;width:100%;height:auto}
 .gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px 18px}.gal img{aspect-ratio:4/3;object-fit:cover;object-position:top}
-.pdf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;margin-top:22px}h3{font-weight:500;font-size:18px;margin:0}
+.pdf{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:0 16px;margin-top:22px}h3{font-weight:500;font-size:18px;margin:0}#galeria h3{margin:26px 0 10px}
 .hojas{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:6px 0 12px}.hojas figure{flex:0 0 min(76%,300px);scroll-snap-align:start}
 dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;background:#141413;color:#fff}dialog[open]{display:flex;flex-direction:column}
 .vb{display:flex;gap:8px;align-items:center;padding:8px 12px}.vb span{flex:1}.vb button{color:#fff;border-color:#77756e}dialog button:focus-visible{outline-color:#fff}
@@ -52,9 +52,10 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 </style></head><body><main>
 <header><h1>Viga de 14,1 m sobre el patio</h1>
 <p>Lo nuevo está en amarillo. Las medidas del entorno se estimaron a partir de la foto; las de la viga y las columnas son las del cálculo.</p></header>
-<div id="stage" class="foto"><div class="ph"></div><div id="gl"></div><div class="ph" id="front"></div><div class="ph" id="front2"></div><div id="tags"></div><p id="ley" hidden><b style="--c:#2fa36b">Menos de 60 %</b><b style="--c:#f2c230">60 a 85 %</b><b style="--c:#ef7d22">85 a 100 %</b><b style="--c:#c8202f">No resiste</b><b style="--c:#7a5ea8">Sin confirmar</b></p><p id="msg">Cargando el modelo…</p></div>
+<div id="stage" class="foto"><div class="ph"></div><div id="gl"></div><div class="ph" id="front"></div><div class="ph" id="front2"></div><div id="tags"></div><p id="ley" hidden><b style="--c:#2fa36b">Menos de 60 %</b><b style="--c:#f2c230">60 a 85 %</b><b style="--c:#ef7d22">85 a 100 %</b><b style="--c:#c8202f">No resiste</b></p><p id="msg">Cargando el modelo…</p></div>
 <nav id="nav" aria-label="Vistas"></nav>
 <nav aria-label="Tipo de viga"><button id="o-tubo">Tubo de 260 × 90</button><button id="o-armada">Viga armada de 120 × 40</button><button id="o-larga">Viga armada a 5,30 m</button><button id="o-doble">Dos tubos de 260 × 90 a 5,30 m</button></nav>
+<nav aria-label="Apoyo trasero"><span class="n1">Apoyo trasero</span><button id="a-col">Columnas nuevas</button><button id="a-pie">Pies de amigo</button><button id="a-cuna">Cuña de 160 × 40</button><button id="a-cuna12">Cuña de 120 × 40</button></nav>
 <nav aria-label="Capas"><label><input type="checkbox" id="c-techo" checked>Techo</label><label><input type="checkbox" id="c-medidas" checked>Medidas</label></nav>
 <p id="hint" aria-live="polite"></p>
 <div class="g">
@@ -71,7 +72,10 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 <div data-o="tubo armada"><dt>Correas y travesaños</dt><dd>80 × 40 × 2,25 mm</dd></div>
 <div data-o="larga doble" hidden><dt>13 travesaños</dt><dd>120 × 40 × 2,5 mm</dd></div>
 <div data-o="larga doble" hidden><dt>Correas</dt><dd>80 × 40 × 2,25 mm</dd></div>
-<div data-o="tubo armada"><dt>4 pies de amigo, de 1,40 m</dt><dd>80 × 40 × 2,25 mm</dd></div><div data-o="larga doble" hidden><dt>4 pies de amigo, de 1,70 m</dt><dd>120 × 40 × 2,5 mm</dd></div><div data-o="tubo armada"><dt>Refuerzo de la viga trasera, 1 tubo</dt><dd>120 × 40 × 2,5 mm</dd></div><div data-o="larga doble" hidden><dt>Refuerzo de la viga trasera, 2 tubos</dt><dd>120 × 40 × 2,5 mm</dd></div>
+<div data-a="pie" data-o="tubo armada"><dt>4 pies de amigo, de 1,40 m</dt><dd>80 × 40 × 2,25 mm</dd></div><div data-a="pie" data-o="larga doble"><dt>4 pies de amigo, de 1,70 m</dt><dd>120 × 40 × 2,5 mm</dd></div>
+<div data-a="cuna"><dt>4 cuñas, de 1,20 m</dt><dd>160 × 40 × 2,5 mm</dd></div><div data-a="cuna12"><dt>4 cuñas, de 1,20 m</dt><dd>120 × 40 × 2,5 mm</dd></div>
+<div data-a="pie cuna cuna12" data-o="tubo armada"><dt>Refuerzo de la viga trasera, 1 tubo</dt><dd>120 × 40 × 2,5 mm</dd></div><div data-a="pie cuna cuna12" data-o="larga doble"><dt>Refuerzo de la viga trasera, 2 tubos</dt><dd>120 × 40 × 2,5 mm</dd></div>
+<div data-a="col" data-o="tubo armada"><dt>Viga trasera nueva, 1 tubo</dt><dd>120 × 40 × 2,5 mm</dd></div><div data-a="col" data-o="larga doble"><dt>Viga trasera nueva, 2 tubos</dt><dd>120 × 40 × 2,5 mm</dd></div><div data-a="col"><dt>4 columnas traseras nuevas</dt><dd>100 × 100 × 3 mm</dd></div>
 <div data-o="tubo doble"><dt>Contraflecha en el centro</dt><dd>5 cm</dd></div><div data-o="armada larga" hidden><dt>Contraflecha en el centro</dt><dd>2 cm</dd></div></dl></section>
 <section><h2>Medidas</h2><dl>
 <div><dt>Luz libre</dt><dd>14,10 m</dd></div>
@@ -80,27 +84,48 @@ dialog{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding
 <div><dt>Columna de concreto existente</dt><dd>26 × 26 cm</dd></div></dl></section>
 <section><h2>Antes de construir</h2><ul>
 <li>Un ingeniero estructural debe revisar y firmar el cálculo.</li>
-<li>La viga trasera existente, de 120 × 40, y sus voladizos de 1,20 m no resisten solos. Llevan pies de amigo y refuerzo.</li>
-<li data-o="tubo armada">Las columnas traseras reciben el empuje de los pies de amigo, unos 1.300 kgf·m cada una. Falta confirmar que lo resisten.</li>
-<li data-o="larga doble" hidden>Las columnas traseras reciben el empuje de los pies de amigo, unos 2.300 kgf·m cada una. Falta confirmar que lo resisten.</li>
-<li>La posición de las columnas traseras está estimada. Hay que revisar que las paredes no estorben los pies de amigo.</li>
+<li data-a="col">Las 4 columnas traseras nuevas van bajo la viga nueva y amarradas arriba. Hay que confirmar el espacio en el piso y calcular su fundación.</li>
+<li data-a="pie cuna cuna12" data-o="tubo armada">No resiste todavía: las columnas traseras de 2 tubos de 120 × 40 llegan a 117 %. Habría que sumarles 2 tubos.</li>
+<li data-a="pie cuna cuna12" data-o="larga doble">No resiste: las columnas traseras de 2 tubos de 120 × 40 llegan a 203 %.</li>
+<li>La posición y el espesor de las columnas traseras existentes están supuestos (2,5 mm).</li>
 <li>La columna de concreto se calculó con 6 varillas de 1/2" y concreto de 210 kgf/cm². Hay que confirmarlo.</li>
 <li>La fundación de la columna izquierda depende del suelo y no está calculada.</li>
 <li>La altura exacta del techo existente debe medirse en sitio para fijar la pendiente.</li></ul></section>
 </div>
-<section id="galeria"><h2>Imágenes</h2><p class="n">Toca una imagen para ampliarla.</p><div class="gal">
-<figure><button data-src="img/galeria/pies-de-amigo-2m30.webp" data-t="Pies de amigo, techo a 2,30 m"><img src="img/galeria/pies-de-amigo-2m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 2,30 m"></button><figcaption>Pies de amigo, techo a 2,30 m</figcaption></figure>
-<figure><button data-src="img/galeria/pies-de-amigo-5m30.webp" data-t="Pies de amigo, techo a 5,30 m"><img src="img/galeria/pies-de-amigo-5m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 5,30 m"></button><figcaption>Pies de amigo, techo a 5,30 m</figcaption></figure>
-<figure><button data-src="img/galeria/pie-de-amigo.webp" data-t="Detalle del pie de amigo"><img src="img/galeria/pie-de-amigo.webp" width="1400" height="2709" loading="lazy" alt="Detalle del pie de amigo"></button><figcaption>Detalle del pie de amigo</figcaption></figure>
-<figure><button data-src="img/galeria/resistencia-2m30.webp" data-t="¿Resiste? Viga armada a 2,30 m"><img src="img/galeria/resistencia-2m30.webp" width="1400" height="1051" loading="lazy" alt="¿Resiste? Viga armada a 2,30 m"></button><figcaption>¿Resiste? Viga armada a 2,30 m</figcaption></figure>
-<figure><button data-src="img/galeria/resistencia-5m30.webp" data-t="¿Resiste? Viga armada a 5,30 m"><img src="img/galeria/resistencia-5m30.webp" width="1400" height="1051" loading="lazy" alt="¿Resiste? Viga armada a 5,30 m"></button><figcaption>¿Resiste? Viga armada a 5,30 m</figcaption></figure>
+<section id="galeria"><h2>Imágenes</h2><p class="n">Toca una imagen para ampliarla.</p><h3>Apoyo trasero en 3D</h3><div class="gal">
+<figure><button data-src="img/galeria/apoyo-col-2m30.webp" data-t="Columnas nuevas, techo a 2,30 m: sí resiste"><img src="img/galeria/apoyo-col-2m30.webp" width="1400" height="1051" loading="lazy" alt="Columnas nuevas, techo a 2,30 m: sí resiste"></button><figcaption>Columnas nuevas, techo a 2,30 m: sí resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-pie-2m30.webp" data-t="Pies de amigo, techo a 2,30 m: la columna no resiste"><img src="img/galeria/apoyo-pie-2m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 2,30 m: la columna no resiste"></button><figcaption>Pies de amigo, techo a 2,30 m: la columna no resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-cuna-2m30.webp" data-t="Cuña de 160 × 40, techo a 2,30 m: la columna no resiste"><img src="img/galeria/apoyo-cuna-2m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 160 × 40, techo a 2,30 m: la columna no resiste"></button><figcaption>Cuña de 160 × 40, techo a 2,30 m: la columna no resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-cuna12-2m30.webp" data-t="Cuña de 120 × 40, techo a 2,30 m: la columna no resiste"><img src="img/galeria/apoyo-cuna12-2m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 120 × 40, techo a 2,30 m: la columna no resiste"></button><figcaption>Cuña de 120 × 40, techo a 2,30 m: la columna no resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-col-5m30.webp" data-t="Columnas nuevas, techo a 5,30 m: sí resiste"><img src="img/galeria/apoyo-col-5m30.webp" width="1400" height="1051" loading="lazy" alt="Columnas nuevas, techo a 5,30 m: sí resiste"></button><figcaption>Columnas nuevas, techo a 5,30 m: sí resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-pie-5m30.webp" data-t="Pies de amigo, techo a 5,30 m: la columna no resiste"><img src="img/galeria/apoyo-pie-5m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 5,30 m: la columna no resiste"></button><figcaption>Pies de amigo, techo a 5,30 m: la columna no resiste</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-cuna-5m30.webp" data-t="Cuña de 160 × 40, techo a 5,30 m: no resisten el brazo ni la columna"><img src="img/galeria/apoyo-cuna-5m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 160 × 40, techo a 5,30 m: no resisten el brazo ni la columna"></button><figcaption>Cuña de 160 × 40, techo a 5,30 m: no resisten el brazo ni la columna</figcaption></figure>
+<figure><button data-src="img/galeria/apoyo-cuna12-5m30.webp" data-t="Cuña de 120 × 40, techo a 5,30 m: no resisten el brazo ni la columna"><img src="img/galeria/apoyo-cuna12-5m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 120 × 40, techo a 5,30 m: no resisten el brazo ni la columna"></button><figcaption>Cuña de 120 × 40, techo a 5,30 m: no resisten el brazo ni la columna</figcaption></figure>
+</div>
+<h3>Dibujos con medidas</h3><div class="gal">
+<figure><button data-src="img/galeria/brazo-con-cuna-160x40.webp" data-t="Brazo con cuña de 160 × 40"><img src="img/galeria/brazo-con-cuna-160x40.webp" width="1400" height="2424" loading="lazy" alt="Brazo con cuña de 160 × 40"></button><figcaption>Brazo con cuña de 160 × 40</figcaption></figure>
+<figure><button data-src="img/galeria/brazo-con-cuna-120x40.webp" data-t="Brazo con cuña de 120 × 40"><img src="img/galeria/brazo-con-cuna-120x40.webp" width="1400" height="2424" loading="lazy" alt="Brazo con cuña de 120 × 40"></button><figcaption>Brazo con cuña de 120 × 40</figcaption></figure>
+<figure><button data-src="img/galeria/pie-de-amigo.webp" data-t="Pie de amigo"><img src="img/galeria/pie-de-amigo.webp" width="1400" height="2709" loading="lazy" alt="Pie de amigo"></button><figcaption>Pie de amigo</figcaption></figure>
+</div>
+<h3>¿Resiste? Uso de cada pieza</h3><div class="gal">
+<figure><button data-src="img/galeria/resistencia-col-2m30.webp" data-t="Columnas nuevas, techo a 2,30 m"><img src="img/galeria/resistencia-col-2m30.webp" width="1400" height="1051" loading="lazy" alt="Columnas nuevas, techo a 2,30 m"></button><figcaption>Columnas nuevas, techo a 2,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-pie-2m30.webp" data-t="Pies de amigo, techo a 2,30 m"><img src="img/galeria/resistencia-pie-2m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 2,30 m"></button><figcaption>Pies de amigo, techo a 2,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-cuna-2m30.webp" data-t="Cuña de 160 × 40, techo a 2,30 m"><img src="img/galeria/resistencia-cuna-2m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 160 × 40, techo a 2,30 m"></button><figcaption>Cuña de 160 × 40, techo a 2,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-cuna12-2m30.webp" data-t="Cuña de 120 × 40, techo a 2,30 m"><img src="img/galeria/resistencia-cuna12-2m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 120 × 40, techo a 2,30 m"></button><figcaption>Cuña de 120 × 40, techo a 2,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-col-5m30.webp" data-t="Columnas nuevas, techo a 5,30 m"><img src="img/galeria/resistencia-col-5m30.webp" width="1400" height="1051" loading="lazy" alt="Columnas nuevas, techo a 5,30 m"></button><figcaption>Columnas nuevas, techo a 5,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-pie-5m30.webp" data-t="Pies de amigo, techo a 5,30 m"><img src="img/galeria/resistencia-pie-5m30.webp" width="1400" height="1051" loading="lazy" alt="Pies de amigo, techo a 5,30 m"></button><figcaption>Pies de amigo, techo a 5,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-cuna-5m30.webp" data-t="Cuña de 160 × 40, techo a 5,30 m"><img src="img/galeria/resistencia-cuna-5m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 160 × 40, techo a 5,30 m"></button><figcaption>Cuña de 160 × 40, techo a 5,30 m</figcaption></figure>
+<figure><button data-src="img/galeria/resistencia-cuna12-5m30.webp" data-t="Cuña de 120 × 40, techo a 5,30 m"><img src="img/galeria/resistencia-cuna12-5m30.webp" width="1400" height="1051" loading="lazy" alt="Cuña de 120 × 40, techo a 5,30 m"></button><figcaption>Cuña de 120 × 40, techo a 5,30 m</figcaption></figure>
+</div>
+<h3>Sobre tu foto</h3><div class="gal">
 <figure><button data-src="img/galeria/viga-sobre-foto.webp" data-t="Tubo de 260 × 90 a 2,30 m"><img src="img/galeria/viga-sobre-foto.webp" width="1400" height="1051" loading="lazy" alt="Tubo de 260 × 90 a 2,30 m"></button><figcaption>Tubo de 260 × 90 a 2,30 m</figcaption></figure>
 <figure><button data-src="img/galeria/viga-armada-sobre-foto.webp" data-t="Viga armada a 2,30 m"><img src="img/galeria/viga-armada-sobre-foto.webp" width="1400" height="1051" loading="lazy" alt="Viga armada a 2,30 m"></button><figcaption>Viga armada a 2,30 m</figcaption></figure>
 <figure><button data-src="img/galeria/viga-5m30-sobre-foto.webp" data-t="Viga armada a 5,30 m"><img src="img/galeria/viga-5m30-sobre-foto.webp" width="1400" height="1051" loading="lazy" alt="Viga armada a 5,30 m"></button><figcaption>Viga armada a 5,30 m</figcaption></figure>
 <figure><button data-src="img/galeria/viga-doble-5m30-sobre-foto.webp" data-t="Dos tubos de 260 × 90 a 5,30 m"><img src="img/galeria/viga-doble-5m30-sobre-foto.webp" width="1400" height="1051" loading="lazy" alt="Dos tubos de 260 × 90 a 5,30 m"></button><figcaption>Dos tubos de 260 × 90 a 5,30 m</figcaption></figure>
 <figure><button data-src="img/patio.jpg" data-t="Foto original del patio, 1"><img src="img/patio.jpg" width="1600" height="1200" loading="lazy" alt="Foto original del patio, 1"></button><figcaption>Foto original del patio, 1</figcaption></figure>
 <figure><button data-src="img/patio2.jpg" data-t="Foto original del patio, 2"><img src="img/patio2.jpg" width="1600" height="1200" loading="lazy" alt="Foto original del patio, 2"></button><figcaption>Foto original del patio, 2</figcaption></figure>
-</div></section>
+</div>
+</section>
 <section id="planos"><h2>Planos en PDF</h2><p class="n">Desliza hacia los lados para ver las hojas. Toca una para ampliarla.</p>
 <div class="pdf"><h3>Viga armada a 2,30 m</h3><a href="pdf/viga-armada-14m.pdf">Abrir el PDF</a></div><div class="hojas" tabindex="0" role="group" aria-label="Hojas de Viga armada a 2,30 m">
 <figure><button data-src="img/galeria/viga-armada-14m-1.webp" data-t="Hoja 1 de 5"><img src="img/galeria/viga-armada-14m-1.webp" width="1100" height="1558" loading="lazy" alt="Viga armada a 2,30 m, hoja 1"></button><figcaption>Hoja 1 de 5</figcaption></figure>
@@ -214,17 +239,23 @@ for(let i=0;i<=n;i++){const x=.05+i*(W-.1)/n,L=Math.hypot(ze,yAt(0)-yAt(ze)),b=n
 for(const z of ps)box(g,0,W,yAt(z)+hh/2,yAt(z)+hh/2+.04,z-.04,z+.04,yel);
 sheet(g,0,W,0,yAt(0)+hh/2+.045,ze+.05,yAt(ze+.05)+hh/2+.045,zinc);laminas.push(g.children[g.children.length-1])}
 // apoyo trasero: columnas y voladizos existentes, viga reforzada y un pie de amigo por columna
-const gris=M('#7b8088'),XT=[.08,XC,XM,W-.08],ZC=-1.24;
+let ap='col';const APS=['col','pie','cuna','cuna12'];const gris=M('#7b8088'),XT=[.08,XC,XM,W-.08],ZC=-1.24;
 function pie(g,x,yb,Z,m){const lj=Z>3,w=lj?.06:.04,z0=ZC+.012,z1=-.04,cae=lj?1.188:.7,y0=yb-cae,a=Math.atan2(cae,z1-z0),kv=w/Math.cos(a),k=w/Math.sin(a),h=new T.Shape();h.moveTo(z0,y0-kv);h.lineTo(z1+k,yb);h.lineTo(z1-k,yb);h.lineTo(z0,y0+kv);h.closePath();
  const o=new T.Mesh(new T.ExtrudeGeometry(h,{depth:.04,bevelEnabled:false}),m);o.rotation.y=-Math.PI/2;o.position.x=x+.02;o.castShadow=o.receiveShadow=true;g.add(o);box(g,x-.06,x+.06,y0-kv-.08,y0+kv+.08,ZC,z0,m)}
-function trasera(g,Z,mv,mp){const yt=5.76-(Z>3?.12:.08);box(g,0,W,yt-.12,yt,-.04,0,mv);if(Z>3)box(g,0,W,yt-.12,yt,.001,.04,mv);for(const x of XT)pie(g,x,yt-.12,Z,mp)}
-function existente(g,Z,mv,mb,mc){const yt=5.76-(Z>3?.12:.08);box(g,0,W,yt-.12,yt,-.08,-.041,mv);for(const x of XT){box(g,x-.02,x+.02,yt-.12,yt,ZC,-.08,mb);box(g,x-.075,x+.075,0,yt,ZC-.15,ZC,mc)}}
-const tras={},ex={};for(const Z of[2.3,5.3]){tras[Z]=new T.Group();ex[Z]=new T.Group();neu.add(tras[Z]);scene.add(ex[Z]);trasera(tras[Z],Z,yel,yel);existente(ex[Z],Z,gris,gris,gris)}
+// cuna: tubo cortado en diagonal, alto contra la columna y en punta hacia afuera
+function cuna(g,x,yb,D,m){const h=new T.Shape();h.moveTo(ZC,yb);h.lineTo(-.08,yb);h.lineTo(ZC,yb-D);h.closePath();const o=new T.Mesh(new T.ExtrudeGeometry(h,{depth:.04,bevelEnabled:false}),m);o.rotation.y=-Math.PI/2;o.position.x=x+.02;o.castShadow=o.receiveShadow=true;g.add(o)}
+function trasera(g,Z,a,mv,mp){const yt=5.76-(Z>3?.12:.08),yb=yt-.12;
+ if(a==='col'){box(g,0,W,yb,yt,.04,.079,mv);if(Z>3)box(g,0,W,yb,yt,.081,.12,mv);for(const x of[.05,XC,XM,W-.05])box(g,x-.05,x+.05,0,yb,.03,.13,mp);return}
+ box(g,0,W,yb,yt,-.04,0,mv);if(Z>3)box(g,0,W,yb,yt,.001,.04,mv);for(const x of XT)a==='pie'?pie(g,x,yb,Z,mp):cuna(g,x,yb,a==='cuna'?.16:.12,mp)}
+function existente(g,Z,mv,mb,mc){const yt=5.76-(Z>3?.12:.08);box(g,0,W,yt-.12,yt,-.08,-.041,mv);for(const x of XT){box(g,x-.02,x+.02,yt-.12,yt,ZC,-.08,mb);for(const d of[-.04,.001])box(g,x+d,x+d+.039,0,yt,ZC-.12,ZC,mc)}}
+const tras={},ex={};for(const Z of[2.3,5.3]){ex[Z]=new T.Group();scene.add(ex[Z]);existente(ex[Z],Z,gris,gris,gris);for(const a of APS){const g=tras[a+Z]=new T.Group();neu.add(g);trasera(g,Z,a,yel,yel)}}
+// usos del apoyo trasero, a 2,30 m y a 5,30 m: v viga, s pieza nueva, c columna existente
+const UT={col:{v:[.81,.93],s:[.13,.24]},pie:{v:[.65,.78],s:[.28,.28],c:[1.17,2.03]},cuna:{v:[.65,.78],s:[.74,1.34],c:[1.17,2.03]},cuna12:{v:[.65,.78],s:[.96,1.73],c:[1.17,2.03]}};
 // vista de resistencia: uso de cada pieza (1 = limite), con la deformacion exagerada 5 veces
 const DC={"armada": {"c": [0.1, 0.4, 0.6, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.6, 0.4, 0.1], "b": [0.04, 0.12, 0.38, 0.51, 0.6, 0.65, 0.67, 0.65, 0.6, 0.51, 0.38, 0.12, 0.04], "w": [0.07, 0.11, 0.07, 0.09, 0.07, 0.08, 0.06, 0.07, 0.05, 0.06, 0.04, 0.04, 0.04, 0.04, 0.06, 0.05, 0.07, 0.06, 0.08, 0.07, 0.09, 0.07, 0.11, 0.07], "p": [0.09, 0.09]}, "larga": {"c": [0.1, 0.41, 0.62, 0.77, 0.87, 0.92, 0.92, 0.87, 0.77, 0.62, 0.41, 0.1], "b": [0.05, 0.24, 0.43, 0.57, 0.67, 0.73, 0.75, 0.73, 0.67, 0.57, 0.43, 0.24, 0.05], "w": [0.1, 0.23, 0.09, 0.1, 0.08, 0.09, 0.07, 0.07, 0.05, 0.05, 0.03, 0.03, 0.03, 0.03, 0.05, 0.05, 0.07, 0.07, 0.09, 0.08, 0.1, 0.09, 0.23, 0.1], "p": [0.13, 0.13]}};
 const RES={tubo:{b:.54,sag:.096,acero:.64,conc:.53,H:.26,w:.09,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},armada:{b:.89,sag:.026,acero:.58,conc:.49,H:.6,w:.12,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},larga:{b:.92,sag:.022,acero:.71,conc:.65,H:.8,w:.12,Z:5.3,n:12,hh:.12,raf:.83,rs:.025},doble:{b:.54,sag:.096,acero:.88,conc:.75,H:.26,w:.18,Z:5.3,n:12,hh:.12,raf:.83,rs:.025}};
 const TONO=['#2fa36b','#f2c230','#ef7d22','#c8202f'].map(c=>M(c,{roughness:.6}));
-const DUDA=M('#7a5ea8');const tono=v=>TONO[v<.6?0:v<.85?1:v<=1?2:3],rg=new T.Group();scene.add(rg);
+const tono=v=>TONO[v<.6?0:v<.85?1:v<=1?2:3],rg=new T.Group();scene.add(rg);
 function barra(a,b,h,w,m){const v=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.BoxGeometry(w,h,v.length()+.004),m);o.position.addVectors(a,b).multiplyScalar(.5);o.lookAt(b);o.castShadow=o.receiveShadow=true;rg.add(o)}
 function resistencia(k){rg.traverse(o=>o.geometry&&o.geometry.dispose());rg.clear();const q=RES[k],L=W-.03,Z=q.Z,P=(x,y,z)=>new T.Vector3(x,y,z),s=x=>-5*q.sag*Math.sin(Math.PI*x/L);
  box(rg,0,.155,0,TOP-q.H,Z-.0775,Z+.0775,tono(q.acero));box(rg,W-.012,W+.25,0,TOP-q.H,Z-.135,Z+.135,tono(q.conc));
@@ -236,7 +267,7 @@ function resistencia(k){rg.traverse(o=>o.geometry&&o.geometry.dispose());rg.clea
  const yr=5.76-q.hh/2;
  for(let i=0;i<=q.n;i++){const x=.05+i*(W-.1)/q.n,yf=TOP+q.hh/2+s(x),y=u=>yr+(yf-yr)*u-5*q.rs*Math.sin(Math.PI*u);
   for(let j=0;j<16;j++){const u=j/16,u2=(j+1)/16,m=(u+u2)/2;barra(P(x,y(u),u*Z),P(x,y(u2),u2*Z),q.hh,.05,tono(q.raf*4*m*(1-m)))}}
- const vt=tono(Z>3?.78:.65);existente(rg,Z,vt,TONO[0],DUDA);trasera(rg,Z,vt,tono(.28))}
+ const u=UT[ap],i=Z>3?1:0,vt=tono(u.v[i]),st=tono(u.s[i]);existente(rg,Z,u.c?vt:gris,u.c?ap==='pie'?TONO[0]:st:gris,u.c?tono(u.c[i]):gris);trasera(rg,Z,ap,vt,st)}
 // luz
 scene.add(new T.HemisphereLight('#dfe8f5','#8a837c',1.05));
 const sun=new T.DirectionalLight('#fff4e0',1.35);sun.position.set(-6,16,14);sun.target.position.set(7,0,0);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-14,right:14,top:14,bottom:-14,near:1,far:50});sun.shadow.bias=-.0006;scene.add(sun,sun.target);
@@ -251,7 +282,7 @@ const V=[
 ['izq','Unión izquierda','La viga descansa y se suelda sobre la columna nueva de acero.',[1.35,5.0,3.6],[.2,5.36,Z]],
 ['emp','Empalme','La línea roja es el único empalme soldado, a 2,1 m del extremo izquierdo.',[2.7,4.7,4.2],[1.7,5.4,Z]],
 ['der','Unión derecha','Plancha anclada a la columna de concreto. Los agujeros ovalados dejan dilatar la viga.',[13.35,5.05,3.05],[W-.06,5.28,Z]],
-['pie','Pies de amigo','Amarillo: lo nuevo. Gris: lo existente. Se ocultan las paredes y la lámina para ver los triángulos.',[-5,5.0,2.8],[.6,4.4,.55]],
+['pie','Apoyo trasero','Amarillo: lo nuevo. Gris: lo existente. Se ocultan las paredes y la lámina para ver el apoyo.',[-5,5.0,2.8],[.6,4.4,.55]],
 ['res','¿Resiste?','Deformación exagerada 5 veces, sin descontar la contraflecha.',[7,9.4,17.4],[7,3.7,2.4]]];
 const tags={foto:[['Viga de 14,10 m',[7,5.47,Z]],['Columna nueva',[.45,2.9,Z]]],
 modelo:[['14,10 m',[7,5.35,Z+.1]],['5,60 m',[.2,2.8,Z+.1]],['Columna de concreto 26 × 26 cm',[W,2.6,Z]]],
@@ -269,14 +300,14 @@ const altH={izq:'El cordón inferior descansa y se suelda sobre la columna nueva
 const alt4={foto:alt3.foto,modelo:alt3.modelo,izq:[['Dos tubos de 260 × 90',[.9,5.45,5.4]],['Columna 155 × 155 × 3',[.09,5.02,5.39]]],emp:[['Empalme del tubo delantero',[2.1,5.3,5.4]]],der:[['Dos tubos de 260 × 90',[13.72,5.47,5.4]],['6 anclajes de 1/2"',[W,5.0,5.4]],['Ángulo 100 × 100 × 10',[13.98,5.25,5.43]]]};
 const altV4={modelo:altV3.modelo,izq:[[1.35,5,6.6],[.2,5.36,5.3]],emp:[[2.7,4.7,7.2],[1.7,5.4,5.3]],der:[[13.3,4.95,6.2],[W-.08,5.25,5.3]]};
 const altH4={izq:'Los dos tubos descansan y se sueldan sobre la columna nueva de acero.',emp:'Cada tubo tiene un solo empalme, a 2,1 m de un extremo. El del tubo trasero queda en el extremo opuesto.'};
-const pct=v=>Math.round(v*100)+' %',altR=()=>{const q=RES[sel],f=q.Z>3;return [['Viga: '+pct(q.b),[7,TOP-q.H/2-5*q.sag,q.Z+.1]],['Travesaños: '+pct(q.raf),[f?9.4:10.5,5.6,q.Z/2]],['Viga trasera reforzada: '+(f?'78 %':'65 %'),[2.7,5.95,0]],['Pies de amigo: '+'28 %',[XC,4.75,-.8]],['Columnas traseras: sin confirmar',[XM,1.6,ZC]],['Columna de acero: '+pct(q.acero),[.2,2.6,q.Z]],['Columna de concreto: '+pct(q.conc),[W,3.4,q.Z]]]};
-const altP=()=>{const f=lejos(sel);return [[f?'Pie de amigo de 1,70 m':'Pie de amigo de 1,40 m',[.08,f?3.95:4.4,-.2]],[f?'Refuerzo: 2 tubos':'Refuerzo: 1 tubo',[.0,f?5.3:5.36,.45]],['1,20 m',[0,6.0,-.64]],['Columna trasera',[.08,2.7,ZC-.07]],[f?'5,30 m':'2,30 m',[0,6.0,f?2.65:1.15]],['Viga de 14,1 m',[0,f?4.65:4.8,f?5.3:2.3]]]};
+const pct=v=>Math.round(v*100)+' %',altR=()=>{const q=RES[sel],f=q.Z>3;return [['Viga: '+pct(q.b),[7,TOP-q.H/2-5*q.sag,q.Z+.1]],['Travesaños: '+pct(q.raf),[f?9.4:10.5,5.6,q.Z/2]],...(()=>{const u=UT[ap],i=f?1:0;return u.c?[['Viga trasera: '+pct(u.v[i]),[2.7,5.95,0]],[(ap==='pie'?'Pies de amigo: ':'Brazos con cuña: ')+pct(u.s[i]),[XC,4.75,-.8]],['Columnas traseras: '+pct(u.c[i]),[XM,1.6,ZC]]]:[['Viga trasera nueva: '+pct(u.v[i]),[2.7,5.95,0]],['Columnas nuevas: '+pct(u.s[i]),[XM,1.6,.1]]]})(),['Columna de acero: '+pct(q.acero),[.2,2.6,q.Z]],['Columna de concreto: '+pct(q.conc),[W,3.4,q.Z]]]};
+const altP=()=>{const f=lejos(sel),cu=ap==='cuna'?'Cuña de 160 × 40':'Cuña de 120 × 40';return [ap==='col'?['Columna nueva de 100 × 100',[.05,3.6,.08]]:ap==='pie'?[f?'Pie de amigo de 1,70 m':'Pie de amigo de 1,40 m',[.08,f?3.95:4.4,-.2]]:[cu,[.08,f?5.12:5.17,-.62]],[(ap==='col'?'Viga nueva: ':'Refuerzo: ')+(f?'2 tubos':'1 tubo'),[.0,f?5.3:5.36,.45]],['1,20 m',[0,6.0,-.64]],['Columna existente',[.08,ap.startsWith('cuna')?4.5:2.5,ZC-.07]],[f?'5,30 m':'2,30 m',[0,6.0,ap.startsWith('cuna')?.75:f?2.65:1.15]],['Viga de 14,1 m',[0,f?4.65:4.8,f?5.3:2.3]]]};
 const tg=()=>cur==='pie'?altP():cur==='res'?altR():sel==='doble'?alt4[cur]:sel==='larga'?alt3[cur]:sel==='armada'&&alt[cur]||tags[cur];
 let cur='foto';
 $('nav').innerHTML=V.map(v=>`<button id="v-${v[0]}">${v[1]}</button>`).join('');
 function show(k){cur=k;const v=V.find(a=>a[0]===k);V.forEach(a=>$('v-'+a[0]).setAttribute('aria-pressed',a[0]===k));$('hint').textContent=(sel==='doble'?altH4:sel==='tubo'?{}:altH)[k]||v[2];
  $('tags').innerHTML=tg().map(t=>`<span>${t[0]}</span>`).join('');const f=k==='foto';stage.classList.toggle('foto',f);env.visible=!f;const re=k==='res';rg.visible=re;neu.visible=!re;roof.visible=!re&&$('c-techo').checked;$('ley').hidden=!re;if(re)resistencia(sel);const pi=k==='pie';alta.forEach(o=>o.visible=!pi&&!re);pared[0].visible=!pi;laminas.forEach(o=>o.visible=!pi);for(const z in ex)ex[z].visible=!f&&!re&&+z===RES[sel].Z;if(pi)roof.visible=true;ctl.enabled=!f;scene.background=f?null:new T.Color('#b9c3cc').convertSRGBToLinear();
- if(!f){const c=k==='pie'&&lejos(sel)?[[-7.4,5.3,4.6],[.6,3.9,1.95]]:k==='res'&&RES[sel].Z>3?[[7,11,22],[7,3.4,2.8]]:(sel==='doble'?altV4:sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
+ if(!f){const c=k==='pie'&&ap.startsWith('cuna')?[[-3.1,4.75,1.5],[.4,5.0,.05]]:k==='pie'&&lejos(sel)?[[-7.4,5.3,4.6],[.6,3.9,1.95]]:k==='res'&&RES[sel].Z>3?[[7,11,22],[7,3.4,2.8]]:(sel==='doble'?altV4:sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
  draw()}
 const q=new T.Vector3();
 function draw(){const c=cur==='foto'?fc():oc,w=stage.clientWidth,h=stage.clientHeight;ren.render(scene,c);
@@ -285,8 +316,8 @@ V.forEach(v=>$('v-'+v[0]).onclick=()=>show(v[0]));
 $('c-techo').onchange=e=>{roof.visible=e.target.checked&&cur!=='res';draw()};$('c-medidas').onchange=draw;
 ctl.addEventListener('change',draw);
 const ro=new ResizeObserver(()=>{ren.setSize(stage.clientWidth,stage.clientHeight,false);draw()});ro.observe(stage);
-function pick(k){sel=k;stage.classList.toggle('dos',lejos(k));roofs[2.3].visible=!lejos(k);roofs[5.3].visible=lejos(k);tras[2.3].visible=!lejos(k);tras[5.3].visible=lejos(k);for(const o in op){op[o].visible=o===k;$('o-'+o).setAttribute('aria-pressed',o===k)}for(const e of document.querySelectorAll('[data-o]'))e.hidden=!e.dataset.o.split(' ').includes(k);show(cur)}
-for(const o in op)$('o-'+o).onclick=()=>pick(o);
+function pick(k){sel=k;stage.classList.toggle('dos',lejos(k));roofs[2.3].visible=!lejos(k);roofs[5.3].visible=lejos(k);for(const a of APS){tras[a+2.3].visible=a===ap&&!lejos(k);tras[a+5.3].visible=a===ap&&lejos(k);$('a-'+a).setAttribute('aria-pressed',a===ap)}for(const o in op){op[o].visible=o===k;$('o-'+o).setAttribute('aria-pressed',o===k)}for(const e of document.querySelectorAll('[data-o],[data-a]')){const d=e.dataset;e.hidden=!!(d.o&&!d.o.split(' ').includes(k))||!!(d.a&&!d.a.split(' ').includes(ap))}show(cur)}
+for(const o in op)$('o-'+o).onclick=()=>pick(o);for(const a of APS)$('a-'+a).onclick=()=>{ap=a;pick(sel)};
 pick('tubo');$('msg').remove();
 
 const ver=$('ver'),vi=ver.querySelector('.vi'),vim=vi.querySelector('img'),zoom=z=>{vi.classList.toggle('z',z);$('vz').textContent=z?'Alejar':'Acercar'};
