@@ -3,7 +3,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Viga del patio 3D</title>
 <meta name="robots" content="noindex">
-<meta name="claude:search" content="Modelo 3D interactivo de una viga de acero de 14,1 m y un techo liviano en un patio con piscina. Se ve montada sobre la foto real o en un modelo que se gira y acerca, con vistas de las uniones y del empalme. Permite comparar un tubo único, una viga armada de 120 × 40 y una versión más adelantada, a 5,30 m. Escenario de concreto gris con la estructura nueva en amarillo.">
+<meta name="claude:search" content="Modelo 3D interactivo de una viga de acero de 14,1 m y un techo liviano en un patio con piscina. Se ve montada sobre la foto real o en un modelo que se gira y acerca, con vistas de las uniones y del empalme. Permite comparar un tubo único, una viga armada de 120 × 40 y dos versiones más adelantadas, a 5,30 m. Escenario de concreto gris con la estructura nueva en amarillo.">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap');
 :root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#141413,#f2f1ec);--soft:light-dark(#5b5a55,#b5b3aa);--line:light-dark(#d8d8d4,#3b3b38);--y:#ffe600}
@@ -45,11 +45,13 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 <p>Lo nuevo está en amarillo. Las medidas del entorno se estimaron a partir de la foto; las de la viga y las columnas son las del cálculo.</p></header>
 <div id="stage" class="foto"><div class="ph"></div><div id="gl"></div><div class="ph" id="front"></div><div class="ph" id="front2"></div><div id="tags"></div><p id="msg">Cargando el modelo…</p></div>
 <nav id="nav" aria-label="Vistas"></nav>
-<nav aria-label="Tipo de viga"><button id="o-tubo">Tubo de 260 × 90</button><button id="o-armada">Viga armada de 120 × 40</button><button id="o-larga">Viga armada a 5,30 m</button></nav>
+<nav aria-label="Tipo de viga"><button id="o-tubo">Tubo de 260 × 90</button><button id="o-armada">Viga armada de 120 × 40</button><button id="o-larga">Viga armada a 5,30 m</button><button id="o-doble">Dos tubos de 260 × 90 a 5,30 m</button></nav>
 <nav aria-label="Capas"><label><input type="checkbox" id="c-techo" checked>Techo</label><label><input type="checkbox" id="c-medidas" checked>Medidas</label></nav>
 <p id="hint" aria-live="polite"></p>
 <div class="g">
 <section><h2>Piezas nuevas</h2><dl>
+<div data-o="doble" hidden><dt>Viga, dos tubos ECO juntos</dt><dd>260 × 90 × 5,5 mm cada uno</dd></div>
+<div data-o="doble" hidden><dt>Peso de la viga</dt><dd>804 kg</dd></div>
 <div data-o="tubo"><dt>Viga, tubo ECO</dt><dd>260 × 90 × 5,5 mm</dd></div>
 <div data-o="larga" hidden><dt>Viga armada, 80 cm de alto</dt><dd>Tubo de 120 × 40 × 2,5 mm o más</dd></div>
 <div data-o="armada" hidden><dt>Viga armada, 60 cm de alto</dt><dd>Tubo de 120 × 40 × 2 mm o más</dd></div>
@@ -58,22 +60,23 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 <div data-o="armada" hidden><dt>Peso de la viga</dt><dd>232 kg</dd></div>
 <div><dt>Columna izquierda, tubo ECO</dt><dd>175 × 175 × 5,5 mm</dd></div>
 <div data-o="tubo armada"><dt>Correas y travesaños</dt><dd>80 × 40 × 2,25 mm</dd></div>
-<div data-o="larga" hidden><dt>13 travesaños</dt><dd>120 × 40 × 2,5 mm</dd></div>
-<div data-o="larga" hidden><dt>Correas</dt><dd>80 × 40 × 2,25 mm</dd></div>
-<div data-o="tubo"><dt>Contraflecha en el centro</dt><dd>5 cm</dd></div><div data-o="armada larga" hidden><dt>Contraflecha en el centro</dt><dd>2 cm</dd></div></dl></section>
+<div data-o="larga doble" hidden><dt>13 travesaños</dt><dd>120 × 40 × 2,5 mm</dd></div>
+<div data-o="larga doble" hidden><dt>Correas</dt><dd>80 × 40 × 2,25 mm</dd></div>
+<div data-o="tubo doble"><dt>Contraflecha en el centro</dt><dd>5 cm</dd></div><div data-o="armada larga" hidden><dt>Contraflecha en el centro</dt><dd>2 cm</dd></div></dl></section>
 <section><h2>Medidas</h2><dl>
 <div><dt>Luz libre</dt><dd>14,10 m</dd></div>
 <div><dt>Parte superior de la viga</dt><dd>5,60 m</dd></div>
-<div data-o="tubo armada"><dt>Distancia a la viga trasera</dt><dd>2,30 m</dd></div><div data-o="larga" hidden><dt>Distancia a la viga trasera</dt><dd>5,30 m</dd></div>
+<div data-o="tubo armada"><dt>Distancia a la viga trasera</dt><dd>2,30 m</dd></div><div data-o="larga doble" hidden><dt>Distancia a la viga trasera</dt><dd>5,30 m</dd></div>
 <div><dt>Columna de concreto existente</dt><dd>26 × 26 cm</dd></div></dl></section>
 <section><h2>Antes de construir</h2><ul>
 <li>Un ingeniero estructural debe revisar y firmar el cálculo.</li>
-<li data-o="larga" hidden>La viga trasera existente recibe más del doble de techo nuevo que con 2,30 m. Hay que verificarla.</li>
+<li data-o="larga doble" hidden>La viga trasera existente recibe más del doble de techo nuevo que con 2,30 m. Hay que verificarla.</li>
 <li>La fundación de la columna izquierda depende del suelo y no está calculada.</li>
 <li>La altura exacta del techo existente debe medirse en sitio para fijar la pendiente.</li></ul></section>
 <section><h2>Planos en PDF</h2><ul>
 <li><a href="pdf/viga-armada-14m.pdf">Viga armada a 2,30 m: compra, cortes y armado</a></li>
-<li><a href="pdf/viga-armada-5m30.pdf">Viga armada a 5,30 m: compra, cortes y armado</a></li></ul></section>
+<li><a href="pdf/viga-armada-5m30.pdf">Viga armada a 5,30 m: compra, cortes y armado</a></li>
+<li><a href="pdf/viga-doble-260x90-5m30.pdf">Dos tubos de 260 × 90 a 5,30 m: compra y armado</a></li></ul></section>
 </div></main>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
@@ -133,13 +136,14 @@ for(const x of[-1.25,1.2])for(const z of[-.72,.72]){const w=new T.Mesh(new T.Cyl
 c.rotation.y=Math.PI/2;c.position.set(1.9,0,-.4);env.add(c);
 const h=new T.Group(),m=M('#e9e6de');const t=new T.Mesh(new T.CylinderGeometry(.2,.13,1.4,20),m);t.position.y=.72;const k=new T.Mesh(new T.SphereGeometry(.13,20,16),m);k.position.y=1.57;h.add(t,k);h.traverse(o=>o.castShadow=true);h.position.set(4.4,0,3.6);env.add(h)}
 // NUEVO
-const op={tubo:new T.Group(),armada:new T.Group(),larga:new T.Group()};neu.add(op.tubo,op.armada,op.larga);
+const op={tubo:new T.Group(),armada:new T.Group(),larga:new T.Group(),doble:new T.Group()};neu.add(op.tubo,op.armada,op.larga,op.doble);const lejos=k=>k==='larga'||k==='doble';
 // barra inclinada de seccion 120 x 40 (120 en el ancho de la viga)
 function bar(g,x0,y0,z0,x1,y1,z1){const v=new T.Vector3(x1-x0,y1-y0,z1-z0),b=new T.Mesh(new T.BoxGeometry(.04,v.length(),.12),yel);b.position.set((x0+x1)/2,(y0+y1)/2,(z0+z1)/2);
  if(Math.abs(v.x)>.01)b.rotation.z=-Math.atan2(v.x,v.y);else{b.rotation.order='YXZ';b.rotation.y=Math.PI/2;b.scale.z=1;b.rotation.z=Math.atan2(v.z,v.y)}
  b.castShadow=b.receiveShadow=true;g.add(b)}
-for(const [k,BOT,Z] of [['tubo',TOP-.26,2.3],['armada',TOP-.6,2.3],['larga',TOP-.8,5.3]]){const neu=op[k],N=(...a)=>box(neu,...a),h=k==='tubo'?.045:.06,za=Z-h,zb=Z+h;
+for(const [k,BOT,Z] of [['tubo',TOP-.26,2.3],['armada',TOP-.6,2.3],['larga',TOP-.8,5.3],['doble',TOP-.26,5.3]]){const neu=op[k],N=(...a)=>box(neu,...a),h=k==='tubo'?.045:k==='doble'?.09:.06,za=Z-h,zb=Z+h;
 if(k==='tubo'){N(0,W-.03,BOT,TOP,za,zb,yel);N(2.097,2.103,BOT-.002,TOP+.002,za-.002,zb+.002,mark)}
+else if(k==='doble'){N(0,W-.03,BOT,TOP,Z-.09,Z-.001,yel);N(0,W-.03,BOT,TOP,Z+.001,Z+.09,yel);N(2.097,2.103,BOT-.002,TOP+.002,Z,Z+.092,mark);N(11.967,11.973,BOT-.002,TOP+.002,Z-.092,Z,mark)}
 else{const L=W-.03,a=L/12,yt=TOP-.04,yb=BOT+.04;N(0,L,yt,TOP,za,zb,yel);N(0,L,BOT,yb,za,zb,yel);N(0,.04,yb,yt,za,zb,yel);N(L-.04,L,yb,yt,za,zb,yel);
  for(let i=0;i<12;i++){const l=i*a+(i?.045:.075),r=(i+1)*a-(i<11?.045:.075),m=(i+.5)*a;bar(neu,l,yt,Z,m-.045,yb,Z);bar(neu,m+.045,yb,Z,r,yt,Z)}
  for(let i=1;i<6;i++){const x=.05+i*(W-.1)/6;bar(neu,x,yb-.01,Z-.05,x,TOP+.03,Z-(k==='larga'?.75:.52))}
@@ -148,11 +152,11 @@ N(0,.175,.016,BOT-.012,Z-.0875,Z+.0875,yel);N(0,.22,BOT-.012,BOT,Z-.1,Z+.1,plate
 N(-.0,.3,0,.016,Z-.15,Z+.15,plate);
 for(const x of[.04,.26])for(const z of[-.11,.11]){const b=new T.Mesh(new T.CylinderGeometry(.014,.014,.05,6),bolt);b.position.set(x,.035,Z+z);neu.add(b)}
 // apoyo derecho: plancha 200x300x12, angulo 100x100x10 y cartela
-const sy=BOT-.01,pl=k==='larga'?.3:.2,e=h===.06?.1:.075;N(W-.012,W,sy-pl,sy+.1,Z-.1,Z-.047,plate);N(W-.012,W,sy-pl,sy+.1,Z+.047,Z+.1,plate);N(W-.012,W,sy-pl,sy+.1,Z-.047,Z+.047,plate);
+const sy=BOT-.01,pl=lejos(k)?.3:.2,e=h===.09?.13:h===.06?.1:.075;N(W-.012,W,sy-pl,sy+.1,Z-.1,Z-.047,plate);N(W-.012,W,sy-pl,sy+.1,Z+.047,Z+.1,plate);N(W-.012,W,sy-pl,sy+.1,Z-.047,Z+.047,plate);
 N(W-.112,W-.012,sy-.01,sy,Z-e,Z+e,plate);N(W-.022,W-.012,sy-.1,sy-.01,Z-e,Z+e,plate);
 N(W-.13,W-.03,sy,sy+.01,Z-e,Z+e,yel);
 {const s=new T.Shape();s.moveTo(0,0);s.lineTo(-.085,0);s.lineTo(0,-.09);s.closePath();const g=new T.Mesh(new T.ExtrudeGeometry(s,{depth:.01,bevelEnabled:false}),plate);g.position.set(W-.022,sy-.01,Z-.005);neu.add(g)}
-for(const y of(k==='larga'?[sy+.06,sy-.13,sy-.26]:[sy+.06,sy-.16]))for(const z of[-.06,.06]){const b=new T.Mesh(new T.CylinderGeometry(.011,.011,.03,6),bolt);b.rotation.z=Math.PI/2;b.position.set(W-.025,y,Z+z);neu.add(b)}
+for(const y of(lejos(k)?[sy+.06,sy-.13,sy-.26]:[sy+.06,sy-.16]))for(const z of[-.06,.06]){const b=new T.Mesh(new T.CylinderGeometry(.011,.011,.03,6),bolt);b.rotation.z=Math.PI/2;b.position.set(W-.025,y,Z+z);neu.add(b)}
 for(const z of[-e+.015,e-.015]){const b=new T.Mesh(new T.CylinderGeometry(.01,.01,.045,6),bolt);b.position.set(W-.07,sy+.005,Z+z);neu.add(b)}}
 // techo nuevo: travesaños, correas, lamina
 const roofs={};
@@ -167,7 +171,7 @@ const sun=new T.DirectionalLight('#fff4e0',1.35);sun.position.set(-6,16,14);sun.
 const fl1=new T.PointLight('#e6efff',.5,16);fl1.position.set(.6,4,6);scene.add(fl1);
 // camaras: la de la foto se calibro con 12 puntos
 const pc=new T.PerspectiveCamera(2*Math.atan(750/1501.716)*180/Math.PI,4/3,.1,80);pc.position.set(4.2704,1.5129,13.3333);pc.rotation.set(.1067015,-.1394048,.0108262,'YXZ');
-const pc2=new T.PerspectiveCamera(2*Math.atan(750/816.192)*180/Math.PI,4/3,.1,80);pc2.position.set(4.2611,1.4017,13.5192);pc2.rotation.set(.0699,-.1011,.0239,'YXZ');const fc=()=>sel==='larga'?pc2:pc;
+const pc2=new T.PerspectiveCamera(2*Math.atan(750/816.192)*180/Math.PI,4/3,.1,80);pc2.position.set(4.2611,1.4017,13.5192);pc2.rotation.set(.0699,-.1011,.0239,'YXZ');const fc=()=>lejos(sel)?pc2:pc;
 const oc=new T.PerspectiveCamera(42,4/3,.02,120),ctl=new T.OrbitControls(oc,ren.domElement);ctl.maxDistance=34;ctl.minDistance=.3;ctl.enabled=false;
 const V=[
 ['foto','Sobre tu foto','La viga y el techo, montados sobre la foto con su misma perspectiva.'],
@@ -188,12 +192,15 @@ izq:[['Viga armada, 80 cm de alto',[.9,5.2,5.36]],['Columna 175 × 175 × 5,5',[
 const altV3={modelo:[[4.6,7.6,20.6],[6.9,2.7,2.6]],izq:[[1.85,4.5,7.1],[.4,5.05,5.3]],emp:[[4.6,4.55,8.9],[4.3,5.2,5.3]],der:[[13.1,4.4,6.4],[W-.12,4.85,5.3]]};
 const altV={izq:[[1.75,4.75,3.95],[.35,5.2,Z]],emp:[[4.6,4.75,5.6],[4.3,5.3,Z]],der:[[13.2,4.65,3.3],[W-.12,5.05,Z]]};
 const altH={izq:'El cordón inferior descansa y se suelda sobre la columna nueva de acero.',emp:'Las líneas rojas son los empalmes. Los de arriba y los de abajo no coinciden.'};
-const tg=()=>sel==='larga'?alt3[cur]:sel==='armada'&&alt[cur]||tags[cur];
+const alt4={foto:alt3.foto,modelo:alt3.modelo,izq:[['Dos tubos de 260 × 90',[.9,5.45,5.4]],['Columna 175 × 175 × 5,5',[.09,5.02,5.39]]],emp:[['Empalme del tubo delantero',[2.1,5.3,5.4]]],der:[['Dos tubos de 260 × 90',[13.72,5.47,5.4]],['6 anclajes de 1/2"',[W,5.0,5.4]],['Ángulo 100 × 100 × 10',[13.98,5.25,5.43]]]};
+const altV4={modelo:altV3.modelo,izq:[[1.35,5,6.6],[.2,5.36,5.3]],emp:[[2.7,4.7,7.2],[1.7,5.4,5.3]],der:[[13.3,4.95,6.2],[W-.08,5.25,5.3]]};
+const altH4={izq:'Los dos tubos descansan y se sueldan sobre la columna nueva de acero.',emp:'Cada tubo tiene un solo empalme, a 2,1 m de un extremo. El del tubo trasero queda en el extremo opuesto.'};
+const tg=()=>sel==='doble'?alt4[cur]:sel==='larga'?alt3[cur]:sel==='armada'&&alt[cur]||tags[cur];
 let cur='foto';
 $('nav').innerHTML=V.map(v=>`<button id="v-${v[0]}">${v[1]}</button>`).join('');
-function show(k){cur=k;const v=V.find(a=>a[0]===k);V.forEach(a=>$('v-'+a[0]).setAttribute('aria-pressed',a[0]===k));$('hint').textContent=sel!=='tubo'&&altH[k]||v[2];
+function show(k){cur=k;const v=V.find(a=>a[0]===k);V.forEach(a=>$('v-'+a[0]).setAttribute('aria-pressed',a[0]===k));$('hint').textContent=(sel==='doble'?altH4:sel==='tubo'?{}:altH)[k]||v[2];
  $('tags').innerHTML=tg().map(t=>`<span>${t[0]}</span>`).join('');const f=k==='foto';stage.classList.toggle('foto',f);env.visible=!f;ctl.enabled=!f;scene.background=f?null:new T.Color('#b9c3cc').convertSRGBToLinear();
- if(!f){const c=(sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
+ if(!f){const c=(sel==='doble'?altV4:sel==='larga'?altV3:sel==='armada'?altV:{})[k]||[v[3],v[4]];oc.position.set(...c[0]);ctl.target.set(...c[1]);ctl.update()}
  draw()}
 const q=new T.Vector3();
 function draw(){const c=cur==='foto'?fc():oc,w=stage.clientWidth,h=stage.clientHeight;ren.render(scene,c);
@@ -202,7 +209,7 @@ V.forEach(v=>$('v-'+v[0]).onclick=()=>show(v[0]));
 $('c-techo').onchange=e=>{roof.visible=e.target.checked;draw()};$('c-medidas').onchange=draw;
 ctl.addEventListener('change',draw);
 const ro=new ResizeObserver(()=>{ren.setSize(stage.clientWidth,stage.clientHeight,false);draw()});ro.observe(stage);
-function pick(k){sel=k;stage.classList.toggle('dos',k==='larga');roofs[2.3].visible=k!=='larga';roofs[5.3].visible=k==='larga';for(const o in op){op[o].visible=o===k;$('o-'+o).setAttribute('aria-pressed',o===k)}for(const e of document.querySelectorAll('[data-o]'))e.hidden=!e.dataset.o.split(' ').includes(k);show(cur)}
+function pick(k){sel=k;stage.classList.toggle('dos',lejos(k));roofs[2.3].visible=!lejos(k);roofs[5.3].visible=lejos(k);for(const o in op){op[o].visible=o===k;$('o-'+o).setAttribute('aria-pressed',o===k)}for(const e of document.querySelectorAll('[data-o]'))e.hidden=!e.dataset.o.split(' ').includes(k);show(cur)}
 for(const o in op)$('o-'+o).onclick=()=>pick(o);
 pick('tubo');$('msg').remove();
 }</script></body></html>
