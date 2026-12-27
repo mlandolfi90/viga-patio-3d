@@ -59,7 +59,7 @@ a{color:inherit;line-height:2}li{margin-bottom:6px}ul{padding-left:20px;margin:0
 <div data-o="tubo"><dt>Peso de la viga</dt><dd>401 kg</dd></div>
 <div data-o="larga" hidden><dt>Peso de la viga</dt><dd>311 kg</dd></div>
 <div data-o="armada" hidden><dt>Peso de la viga</dt><dd>232 kg</dd></div>
-<div><dt>Columna izquierda, tubo ECO</dt><dd>175 × 175 × 5,5 mm</dd></div>
+<div><dt>Columna izquierda, rellena de concreto</dt><dd>155 × 155 × 3 mm</dd></div>
 <div data-o="tubo armada"><dt>Correas y travesaños</dt><dd>80 × 40 × 2,25 mm</dd></div>
 <div data-o="larga doble" hidden><dt>13 travesaños</dt><dd>120 × 40 × 2,5 mm</dd></div>
 <div data-o="larga doble" hidden><dt>Correas</dt><dd>80 × 40 × 2,25 mm</dd></div>
@@ -150,7 +150,7 @@ else{const L=W-.03,a=L/12,yt=TOP-.04,yb=BOT+.04;N(0,L,yt,TOP,za,zb,yel);N(0,L,BO
  for(let i=0;i<12;i++){const l=i*a+(i?.045:.075),r=(i+1)*a-(i<11?.045:.075),m=(i+.5)*a;bar(neu,l,yt,Z,m-.045,yb,Z);bar(neu,m+.045,yb,Z,r,yt,Z)}
  for(let i=1;i<6;i++){const x=.05+i*(W-.1)/6;bar(neu,x,yb-.01,Z-.05,x,TOP+.03,Z-(k==='larga'?.75:.52))}
  for(const x of[4.05,10.05])N(x-.003,x+.003,yt-.002,TOP+.002,za-.002,zb+.002,mark);for(const x of[3,9])N(x-.003,x+.003,BOT-.002,yb+.002,za-.002,zb+.002,mark)}
-N(0,.175,.016,BOT-.012,Z-.0875,Z+.0875,yel);N(0,.22,BOT-.012,BOT,Z-.1,Z+.1,plate);
+N(0,.155,.016,BOT-.012,Z-.0775,Z+.0775,yel);N(0,.22,BOT-.012,BOT,Z-.1,Z+.1,plate);
 N(-.0,.3,0,.016,Z-.15,Z+.15,plate);
 for(const x of[.04,.26])for(const z of[-.11,.11]){const b=new T.Mesh(new T.CylinderGeometry(.014,.014,.05,6),bolt);b.position.set(x,.035,Z+z);neu.add(b)}
 // apoyo derecho: plancha 200x300x12, angulo 100x100x10 y cartela
@@ -169,12 +169,12 @@ for(const z of ps)box(g,0,W,yAt(z)+hh/2,yAt(z)+hh/2+.04,z-.04,z+.04,yel);
 sheet(g,0,W,0,yAt(0)+hh/2+.045,ze+.05,yAt(ze+.05)+hh/2+.045,zinc)}
 // vista de resistencia: uso de cada pieza (1 = limite), con la deformacion exagerada 5 veces
 const DC={"armada": {"c": [0.1, 0.4, 0.6, 0.74, 0.84, 0.89, 0.89, 0.84, 0.74, 0.6, 0.4, 0.1], "b": [0.04, 0.12, 0.38, 0.51, 0.6, 0.65, 0.67, 0.65, 0.6, 0.51, 0.38, 0.12, 0.04], "w": [0.07, 0.11, 0.07, 0.09, 0.07, 0.08, 0.06, 0.07, 0.05, 0.06, 0.04, 0.04, 0.04, 0.04, 0.06, 0.05, 0.07, 0.06, 0.08, 0.07, 0.09, 0.07, 0.11, 0.07], "p": [0.09, 0.09]}, "larga": {"c": [0.1, 0.41, 0.62, 0.77, 0.87, 0.92, 0.92, 0.87, 0.77, 0.62, 0.41, 0.1], "b": [0.05, 0.24, 0.43, 0.57, 0.67, 0.73, 0.75, 0.73, 0.67, 0.57, 0.43, 0.24, 0.05], "w": [0.1, 0.23, 0.09, 0.1, 0.08, 0.09, 0.07, 0.07, 0.05, 0.05, 0.03, 0.03, 0.03, 0.03, 0.05, 0.05, 0.07, 0.07, 0.09, 0.08, 0.1, 0.09, 0.23, 0.1], "p": [0.13, 0.13]}};
-const RES={tubo:{b:.54,sag:.096,acero:.19,conc:.53,H:.26,w:.09,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},armada:{b:.89,sag:.026,acero:.17,conc:.49,H:.6,w:.12,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},larga:{b:.92,sag:.022,acero:.2,conc:.65,H:.8,w:.12,Z:5.3,n:12,hh:.12,raf:.83,rs:.025},doble:{b:.54,sag:.096,acero:.24,conc:.75,H:.26,w:.18,Z:5.3,n:12,hh:.12,raf:.83,rs:.025}};
+const RES={tubo:{b:.54,sag:.096,acero:.64,conc:.53,H:.26,w:.09,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},armada:{b:.89,sag:.026,acero:.58,conc:.49,H:.6,w:.12,Z:2.3,n:6,hh:.08,raf:.41,rs:.0055},larga:{b:.92,sag:.022,acero:.71,conc:.65,H:.8,w:.12,Z:5.3,n:12,hh:.12,raf:.83,rs:.025},doble:{b:.54,sag:.096,acero:.88,conc:.75,H:.26,w:.18,Z:5.3,n:12,hh:.12,raf:.83,rs:.025}};
 const TONO=['#2fa36b','#f2c230','#ef7d22','#c8202f'].map(c=>M(c,{roughness:.6})),GRIS=M('#7a5ea8');
 const tono=v=>TONO[v<.6?0:v<.85?1:v<=1?2:3],rg=new T.Group();scene.add(rg);
 function barra(a,b,h,w,m){const v=new T.Vector3().subVectors(b,a),o=new T.Mesh(new T.BoxGeometry(w,h,v.length()+.004),m);o.position.addVectors(a,b).multiplyScalar(.5);o.lookAt(b);o.castShadow=o.receiveShadow=true;rg.add(o)}
 function resistencia(k){rg.traverse(o=>o.geometry&&o.geometry.dispose());rg.clear();const q=RES[k],L=W-.03,Z=q.Z,P=(x,y,z)=>new T.Vector3(x,y,z),s=x=>-5*q.sag*Math.sin(Math.PI*x/L);
- box(rg,0,.175,0,TOP-q.H,Z-.0875,Z+.0875,tono(q.acero));box(rg,W-.012,W+.25,0,TOP-q.H,Z-.135,Z+.135,tono(q.conc));
+ box(rg,0,.155,0,TOP-q.H,Z-.0775,Z+.0775,tono(q.acero));box(rg,W-.012,W+.25,0,TOP-q.H,Z-.135,Z+.135,tono(q.conc));
  if(DC[k]){const a=L/12,yt=TOP-.02,yb=TOP-q.H+.02,t=i=>P(i*a,yt+s(i*a),Z),b=i=>{const x=i===0?0:i===13?L:(i-.5)*a;return P(x,yb+s(x),Z)};
   DC[k].c.forEach((v,i)=>barra(t(i),t(i+1),.04,.12,tono(v)));DC[k].b.forEach((v,i)=>barra(b(i),b(i+1),.04,.12,tono(v)));
   for(let i=0;i<12;i++){barra(t(i),b(i+1),.04,.12,tono(DC[k].w[2*i]));barra(b(i+1),t(i+1),.04,.12,tono(DC[k].w[2*i+1]))}
@@ -201,18 +201,18 @@ const V=[
 ['res','¿Resiste?','Deformación exagerada 5 veces, sin descontar la contraflecha.',[7,9.4,17.4],[7,3.7,2.4]]];
 const tags={foto:[['Viga de 14,10 m',[7,5.47,Z]],['Columna nueva',[.45,2.9,Z]]],
 modelo:[['14,10 m',[7,5.35,Z+.1]],['5,60 m',[.2,2.8,Z+.1]],['Columna de concreto 26 × 26 cm',[W,2.6,Z]]],
-izq:[['Viga 260 × 90 × 5,5',[.75,5.5,Z+.05]],['Columna 175 × 175 × 5,5',[.09,5.02,Z+.09]]],
+izq:[['Viga 260 × 90 × 5,5',[.75,5.5,Z+.05]],['Columna 155 × 155 × 3',[.09,5.02,Z+.09]]],
 emp:[['Empalme soldado',[2.1,5.3,Z+.05]]],
 der:[['Viga',[13.75,5.47,Z+.05]],['4 anclajes de 1/2"',[W,5.08,Z+.1]],['Ángulo 100 × 100 × 10',[13.98,5.25,Z+.09]]]};
-const alt={izq:[['Viga armada, 60 cm de alto',[.9,5.3,Z+.06]],['Columna 175 × 175 × 5,5',[.09,4.75,Z+.09]]],
+const alt={izq:[['Viga armada, 60 cm de alto',[.9,5.3,Z+.06]],['Columna 155 × 155 × 3',[.09,4.75,Z+.09]]],
 emp:[['Empalme',[4.05,5.62,Z+.06]],['Empalme',[3,4.97,Z+.06]],['Diagonal 120 × 40',[5.55,5.3,Z+.06]]],
 der:[['Viga armada',[13.75,5.45,Z+.06]],['4 anclajes de 1/2"',[W,4.74,Z+.1]],['Ángulo 100 × 100 × 10',[13.98,4.91,Z+.09]]]};
 const alt3={foto:[['Viga a 5,30 m del techo trasero',[4.9,5.2,5.3]],['Columna nueva',[.09,2.2,5.3]]],modelo:[['14,10 m',[7,5.2,5.4]],['5,60 m',[.2,2.8,5.4]],['5,30 m hasta la viga trasera',[2.35,5.45,2.9]],['Columna de concreto',[W,2.6,5.3]]],
-izq:[['Viga armada, 80 cm de alto',[.9,5.2,5.36]],['Columna 175 × 175 × 5,5',[.09,4.55,5.39]]],emp:[['Empalme',[4.05,5.62,5.36]],['Empalme',[3,4.77,5.36]],['Diagonal 120 × 40',[5.55,5.2,5.36]]],der:[['Viga armada',[13.75,5.45,5.36]],['6 anclajes de 1/2"',[W,4.46,5.4]],['Ángulo 100 × 100 × 10',[13.98,4.71,5.39]]]};
+izq:[['Viga armada, 80 cm de alto',[.9,5.2,5.36]],['Columna 155 × 155 × 3',[.09,4.55,5.39]]],emp:[['Empalme',[4.05,5.62,5.36]],['Empalme',[3,4.77,5.36]],['Diagonal 120 × 40',[5.55,5.2,5.36]]],der:[['Viga armada',[13.75,5.45,5.36]],['6 anclajes de 1/2"',[W,4.46,5.4]],['Ángulo 100 × 100 × 10',[13.98,4.71,5.39]]]};
 const altV3={modelo:[[4.6,7.6,20.6],[6.9,2.7,2.6]],izq:[[1.85,4.5,7.1],[.4,5.05,5.3]],emp:[[4.6,4.55,8.9],[4.3,5.2,5.3]],der:[[13.1,4.4,6.4],[W-.12,4.85,5.3]]};
 const altV={izq:[[1.75,4.75,3.95],[.35,5.2,Z]],emp:[[4.6,4.75,5.6],[4.3,5.3,Z]],der:[[13.2,4.65,3.3],[W-.12,5.05,Z]]};
 const altH={izq:'El cordón inferior descansa y se suelda sobre la columna nueva de acero.',emp:'Las líneas rojas son los empalmes. Los de arriba y los de abajo no coinciden.'};
-const alt4={foto:alt3.foto,modelo:alt3.modelo,izq:[['Dos tubos de 260 × 90',[.9,5.45,5.4]],['Columna 175 × 175 × 5,5',[.09,5.02,5.39]]],emp:[['Empalme del tubo delantero',[2.1,5.3,5.4]]],der:[['Dos tubos de 260 × 90',[13.72,5.47,5.4]],['6 anclajes de 1/2"',[W,5.0,5.4]],['Ángulo 100 × 100 × 10',[13.98,5.25,5.43]]]};
+const alt4={foto:alt3.foto,modelo:alt3.modelo,izq:[['Dos tubos de 260 × 90',[.9,5.45,5.4]],['Columna 155 × 155 × 3',[.09,5.02,5.39]]],emp:[['Empalme del tubo delantero',[2.1,5.3,5.4]]],der:[['Dos tubos de 260 × 90',[13.72,5.47,5.4]],['6 anclajes de 1/2"',[W,5.0,5.4]],['Ángulo 100 × 100 × 10',[13.98,5.25,5.43]]]};
 const altV4={modelo:altV3.modelo,izq:[[1.35,5,6.6],[.2,5.36,5.3]],emp:[[2.7,4.7,7.2],[1.7,5.4,5.3]],der:[[13.3,4.95,6.2],[W-.08,5.25,5.3]]};
 const altH4={izq:'Los dos tubos descansan y se sueldan sobre la columna nueva de acero.',emp:'Cada tubo tiene un solo empalme, a 2,1 m de un extremo. El del tubo trasero queda en el extremo opuesto.'};
 const pct=v=>Math.round(v*100)+' %',altR=()=>{const q=RES[sel],f=q.Z>3;return [['Viga: '+pct(q.b),[7,TOP-q.H/2-5*q.sag,q.Z+.1]],['Travesaños: '+pct(q.raf),[f?9.4:10.5,5.6,q.Z/2]],['Viga trasera: sin verificar',[3.4,5.8,0]],['Columna de acero: '+pct(q.acero),[.2,2.6,q.Z]],['Columna de concreto: '+pct(q.conc),[W,3.4,q.Z]]]};
